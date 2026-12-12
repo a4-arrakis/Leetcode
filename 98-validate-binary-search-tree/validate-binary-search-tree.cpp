@@ -11,18 +11,20 @@
  */
 class Solution {
 public:
-    void fun(TreeNode *root,vector<int>&res){ //inorder traversal in bst-sorted arr
+    TreeNode *prev=NULL;
+    bool ans=true;
+    void fun(TreeNode *root){
         if(root==NULL) return ;
-        fun(root->left,res);
-        res.push_back(root->val);
-        fun(root->right,res);
+        fun(root->left);            // left
+        if(prev==NULL) prev=root;   //root
+        else{    // prev!=NULL 
+            if(root->val<=prev->val)  ans=false;
+            prev=root;
+        }
+        fun(root->right);  //right
     }
     bool isValidBST(TreeNode* root) {
-        vector<int>res;
-        fun(root,res);
-        for(int i=1;i<res.size();i++){ // check if array is sorted
-            if(res[i]<=res[i-1]) return false;
-        }
-        return true;
+        fun(root);
+        return ans;
     }
 };
